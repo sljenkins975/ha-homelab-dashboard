@@ -1,0 +1,21 @@
+{
+  "domain": "homelab_dashboard",
+  "name": "Homelab Dashboard",
+  "codeowners": [
+    "@sljenkins975"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "panel_custom",
+    "websocket_api"
+  ],
+  "documentation": "https://github.com/sljenkins975/ha-homelab-dashboard",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/sljenkins975/ha-homelab-dashboard/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.3.0"
+}

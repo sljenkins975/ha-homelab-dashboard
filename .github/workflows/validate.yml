@@ -1,0 +1,46 @@
+name: Validate and release
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python tests/validate.py
+      - run: node --check custom_components/homelab_dashboard/panel.js
+  hacs:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration
+          ignore: license
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.event.repository.private == false
+    needs: [validate, hacs]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish validated version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk '/^## / { if (found) exit; found=1; next } found' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Homelab Dashboard $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"

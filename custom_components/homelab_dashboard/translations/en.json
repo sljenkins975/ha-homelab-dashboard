@@ -1,0 +1,14 @@
+{
+  "title": "Homelab Dashboard",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add Homelab to the sidebar",
+        "description": "Create a dashboard with optional mobile alerts for Home Assistant administrators. The Connections tab guides you through Uptime Kuma, Beszel, Scrutiny, Speedtest Tracker and Traefik. Add them in any order. This panel reads Home Assistant entities and requires no Docker access."
+      }
+    },
+    "abort": {
+      "already_configured": "Homelab is already in the sidebar."
+    }
+  }
+}
