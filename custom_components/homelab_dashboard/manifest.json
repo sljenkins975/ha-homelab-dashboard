@@ -1,6 +1,7 @@
 {
   "domain": "homelab_dashboard",
   "name": "Homelab Dashboard",
+  "categories": ["computers_network.monitoring"],
   "codeowners": [
     "@sljenkins975"
   ],
